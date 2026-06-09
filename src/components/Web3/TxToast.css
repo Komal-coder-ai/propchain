@@ -1,0 +1,74 @@
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  min-width: 300px;
+  max-width: 380px;
+  background: #0f1117;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(60px) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.toast__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toast__icon--success { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+.toast__icon--error   { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+.toast__icon--pending { background: rgba(234, 179, 8, 0.15); color: #eab308; border: 1px solid rgba(234,179,8,0.3); }
+.toast__icon--info    { background: rgba(99, 102, 241, 0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+
+.toast__title { font-size: 14px; font-weight: 600; color: #f1f5f9; margin-bottom: 2px; letter-spacing: 0.02em; }
+.toast__message { font-size: 12px; color: #94a3b8; }
+
+.toast__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  animation: shrink 6s linear forwards;
+}
+
+.toast--success .toast__bar { background: #22c55e; }
+.toast--error   .toast__bar { background: #ef4444; }
+.toast--pending .toast__bar { background: #eab308; animation-duration: 10s; }
+.toast--info    .toast__bar { background: #818cf8; }
+
+@keyframes shrink {
+  from { width: 100%; }
+  to { width: 0; }
+}
+
+.spin { display: inline-block; animation: rotate 1s linear infinite; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

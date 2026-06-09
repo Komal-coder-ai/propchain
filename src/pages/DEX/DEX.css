@@ -1,0 +1,300 @@
+.dex-page {
+  min-height: 100vh;
+  background: #080b12;
+  padding: 100px 40px 80px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.dex-header { text-align: center; margin-bottom: 56px; }
+.dex-label {
+  display: inline-block;
+  background: rgba(234,179,8,0.1);
+  border: 1px solid rgba(234,179,8,0.25);
+  color: #eab308;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.dex-header h1 { font-family: 'Rufina', serif; font-size: 48px; color: #f1f5f9; margin-bottom: 12px; }
+.dex-header p { color: #94a3b8; font-size: 16px; max-width: 560px; margin: 0 auto; }
+
+.dex-layout { display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: start; }
+@media (max-width: 1024px) { .dex-layout { grid-template-columns: 1fr; } }
+
+/* TRADE PANEL */
+.dex-trade-panel {
+  background: #0f1420;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+}
+
+.trade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.trade-header h2 { font-family: 'Rufina', serif; font-size: 24px; color: #f1f5f9; text-align: left; }
+
+.slippage-setting {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+}
+.slip-btn {
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.slip-btn:hover { background: rgba(255,255,255,0.08); }
+.slip-btn.active { background: rgba(234,179,8,0.15); border-color: rgba(234,179,8,0.3); color: #eab308; }
+
+/* SWAP BOX */
+.swap-box {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 4px;
+  transition: border-color 0.2s;
+}
+.swap-box:focus-within { border-color: rgba(99,102,241,0.4); }
+.swap-box__label { font-size: 12px; color: #64748b; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+
+.swap-box__row { display: flex; align-items: center; gap: 12px; }
+
+.swap-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f1f5f9;
+  min-width: 0;
+}
+.swap-input::placeholder { color: #334155; }
+
+.token-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.eth-badge { background: rgba(98,126,234,0.15); color: #818cf8; border: 1px solid rgba(98,126,234,0.25); }
+.eth-hex { font-size: 18px; }
+
+.swap-box__balance {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+.swap-box__balance button {
+  background: rgba(99,102,241,0.15);
+  border: none;
+  color: #818cf8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.token-select-wrapper { flex-shrink: 0; }
+.token-select {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  outline: none;
+  cursor: pointer;
+  max-width: 180px;
+}
+.token-select option { background: #1e293b; }
+
+/* ARROW */
+.swap-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+.swap-arrow__circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.swap-arrow__circle:hover { background: rgba(255,255,255,0.1); }
+
+/* SWAP DETAILS */
+.swap-details {
+  background: rgba(255,255,255,0.02);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.swap-detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #64748b;
+}
+.swap-detail-row span:last-child { color: #e2e8f0; }
+.low-impact { color: #22c55e !important; }
+
+/* SWAP BUTTON */
+.swap-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #eab308, #ca8a04);
+  border: none;
+  border-radius: 12px;
+  color: #000;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+.swap-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.swap-btn:disabled { opacity: 0.4; cursor: not-allowed; background: rgba(255,255,255,0.08); color: #64748b; }
+
+.swap-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* POOLS */
+.dex-pools h2 { font-family: 'Rufina', serif; font-size: 28px; color: #f1f5f9; text-align: left; margin-bottom: 20px; }
+
+.pools-list { display: flex; flex-direction: column; gap: 8px; }
+
+.pool-card {
+  background: #0f1420;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.pool-card:hover { border-color: rgba(255,255,255,0.1); }
+.pool-card.expanded { border-color: rgba(234,179,8,0.25); }
+
+.pool-card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.pool-pair { display: flex; align-items: center; gap: 10px; min-width: 160px; }
+.pool-pair img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.pool-pair strong { display: block; font-size: 14px; color: #e2e8f0; font-weight: 700; }
+.pool-pair span { font-size: 12px; color: #64748b; }
+
+.pool-metrics { display: flex; gap: 24px; flex: 1; flex-wrap: wrap; }
+.pool-metric { display: flex; flex-direction: column; gap: 3px; }
+.pool-metric span { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; }
+.pool-metric strong { font-size: 15px; color: #e2e8f0; font-weight: 700; }
+.pool-metric strong.pos { color: #22c55e; }
+.pool-metric strong.neg { color: #ef4444; }
+
+.pool-chevron { margin-left: auto; color: #475569; font-size: 12px; }
+
+.pool-expanded { padding: 0 20px 20px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; }
+
+.pool-chart-area { margin-bottom: 16px; }
+.chart-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #64748b;
+}
+.chart-price { font-weight: 700; }
+.chart-price.pos { color: #22c55e; }
+.chart-price.neg { color: #ef4444; }
+
+.pool-extended-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) { .pool-extended-stats { grid-template-columns: repeat(2, 1fr); } }
+
+.ext-stat { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+.ext-stat span { display: block; font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.ext-stat strong { font-size: 14px; color: #e2e8f0; font-weight: 700; }
+.ext-stat strong.apy-g { color: #22c55e; }
+
+.add-liquidity-btn {
+  width: 100%;
+  padding: 11px;
+  background: rgba(234,179,8,0.1);
+  border: 1px solid rgba(234,179,8,0.25);
+  border-radius: 9px;
+  color: #eab308;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.04em;
+}
+.add-liquidity-btn:hover { background: rgba(234,179,8,0.2); }
+
+@media (max-width: 768px) {
+  .dex-page { padding: 90px 16px 60px; }
+  .dex-header h1 { font-size: 32px; }
+  .pool-card__header { gap: 8px; }
+}
